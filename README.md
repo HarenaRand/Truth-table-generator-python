@@ -8,7 +8,7 @@ Les opérateurs logiques prisent en compte sont : (`+`,`*`, `-`)
 * `"-"` : NOT
 
 ### les parenthèse sont aussi valables:
-par exemple:`-(A)*(B+C)+(A*B*C)` qui signifie `"A AND (B OR C) OR NOT (A AND B AND C)"`
+par exemple:`-(A)*(B+C)+(A*B*C)` qui signifie `"NOT A AND (B OR C) OR (A AND B AND C)"`
     
 
 # Contenu du programme
