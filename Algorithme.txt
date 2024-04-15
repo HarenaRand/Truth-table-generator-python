@@ -1,0 +1,157 @@
+fonction shunting_yard(string expression): string
+    precedence <- {'+': 1, '*': 2, '-': 3}
+    expression <- expression.replace(' ', '')
+    final_string <- ""
+
+    output <- liste vide
+    operators <- liste vide
+
+    pour chaque token dans expression:
+        si token est une lettre:
+            ajouter token à output
+        sinon si token est dans precedence:
+            tant que operators n'est pas vide et precedence.get(operators[-1], 0) >= precedence[token]:
+                ajouter operators.pop() à output
+            ajouter token à operators
+        sinon si token == '(':
+            ajouter token à operators
+        sinon si token == ')':
+            tant que operators n'est pas vide et operators[-1] != '(':
+                ajouter operators.pop() à output
+            operators.pop()
+
+    tant que operators n'est pas vide:
+        ajouter operators.pop() à output
+
+    pour chaque i dans la plage de 0 à len(output):
+        final_string <- final_string + output[i] + ''
+
+    retourner final_string
+
+--------------------------------------------------------------------
+
+fonction reverse_shunting_yard(postfix_expression): liste
+    postfix_expression <- postfix_expression.replace(' ', '')
+    operators <- ensemble contenant les éléments '+', '-', '*'
+    stack <- liste vide
+    headers <- liste vide
+    values <- liste vide
+    nb_variable <- 0
+    
+    pour chaque token dans postfix_expression:
+        
+        si token n'est pas présent dans operators:
+            ajouter token à stack
+            
+            nb_variable <- nb_variable + 1
+            quantity_to_add <- entier ((2 ^ nb_variable) / 2)
+            new_list_values <- liste vide
+            
+            pour i dans la plage de quantity_to_add:
+                ajouter 0 à new_list_values
+            pour i dans la plage de quantity_to_add:
+                ajouter 1 à new_list_values
+                
+            si values n'est pas vide:
+                pour chaque sub_list dans values:
+                    étendre sub_list avec sub_list
+                    
+            ajouter new_list_values à values
+             
+        sinon si token = '-':
+            operand <- stack.pop()
+            headers.append(operand)
+            expression <- "-(" + operand + ")"
+            stack.append(expression)
+            
+            sub_list <- liste vide
+            
+            pour i dans la plage de (2 ^ nb_variable):
+                element <- 0 si values[len(values) - 1][i] est faux, sinon 1
+                ajouter element à sub_list
+                
+            ajouter sub_list à values
+            
+        sinon:
+            operand2 <- stack.pop()
+            operand1 <- stack.pop()
+            headers.extend([operand1, operand2])
+            expression <- "(" + operand1 + " " + token + " " + operand2 + ")"
+            stack.append(expression)
+            
+            sub_list <- liste vide
+            
+            pour i dans la plage de (2 ^ nb_variable):
+                element <- 0
+                si token = '+':
+                    element <- values[len(values) - 2][i] ou values[len(values) - 1][i]
+                sinon:
+                    element <- values[len(values) - 2][i] et values[len(values) - 1][i]
+                ajouter element à sub_list
+                    
+            ajouter sub_list à values           
+    
+    headers.append(stack[0])
+    
+    pour i dans la plage de longueur(headers):
+        si longueur(headers[i]) = 1:
+            tmp <- headers[i]
+            supprimer headers[i]
+            insérer tmp à l'index 0 de headers
+
+            tmp2 <- values[i]
+            supprimer values[i]
+            insérer tmp2 à l'index 0 de values
+            
+    retourner liste contenant (headers + values)
+
+--------------------------------------------------------------------
+fonction to_canonic_form(result, number): string
+    expression <- chaîne vide
+    variables <- liste vide
+    index_variable <- liste vide
+    sub_list <- liste vide
+    tmp <- chaîne vide
+    condition <- -1
+    first_operator <- chaîne vide
+    second_operator <- chaîne vide
+    
+    si number = 1 alors:
+        condition <- 1
+        first_operator <- '*'
+        second_operator <- '+'
+    sinon si number = 2 alors:
+        condition <- 0
+        first_operator <- '+'
+        second_operator <- '*'
+        
+    pour i dans la plage de longueur(result[0]):
+        si longueur(result[0][i]) = 1 alors:
+            variables.append(result[0][i])
+            index_variable.append(i)
+    
+    pour i dans la plage de longueur(result[1]):
+        si result[len(result) - 1][i] = condition alors:
+            pour j dans la plage de longueur(index_variable):
+                si result[index_variable[j] + 1][i] = 1 alors:
+                    sub_list.append(variables[j])
+                sinon:
+                    sub_list.append("-(" + variables[j] + ")")
+            
+            pour j dans la plage de longueur(sub_list):
+                si j = 0 alors:
+                    tmp <- sub_list[j] + expression
+                sinon:
+                    tmp <- sub_list[j] + " " + first_operator + " " + tmp
+            
+            expression <- ") " + second_operator + " (" + tmp
+            sub_list <- liste vide
+            tmp <- chaîne vide
+    
+    pour i dans la plage de 3 à longueur(expression):
+        tmp <- tmp + expression[i]
+    
+    tmp <- tmp + ')'
+    
+    retourner tmp
+--------------------------------------------------------------------
