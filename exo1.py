@@ -262,12 +262,13 @@ def to_canonic_form(result, number):
 
 """---------------------------------------------------------------"""
 
-dynamic_expression = "A*-C*(A+B)" # B*-A+-(B+A) +C
+# dynamic_expression = "A*-C*(A+B)" # B*-A+-(B+A) +C
+print("Liser d'abord le readme.md s'il vous plaît avant d'utiliser\n")
 print("Pas la peine d'entrer le nombre de variables, le programme va les compter pour vous")
-# dynamic_expression = input("Entrer votre fonction logique : ")
-postfix_expression = generate_truth_table(shunting_yard(dynamic_expression))
+dynamic_expression = input("Entrer votre fonction logique : ")
+truth_table = generate_truth_table(shunting_yard(dynamic_expression))
 
-print_table(postfix_expression)
+print_table(truth_table)
 
-print("Première forme canonique : ", to_canonic_form(postfix_expression, 1))
-print("Deuxième forme canonique : ", to_canonic_form(postfix_expression, 2))
+print("Première forme canonique : ", to_canonic_form(truth_table, 1))
+print("Deuxième forme canonique : ", to_canonic_form(truth_table, 2))
