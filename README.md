@@ -1,4 +1,4 @@
-# Randrasaniaina_Harena_UA01330FS2024_exo1
+# Truth table generator
 Ce programme ,écrit en Python, génère la table de vérité d'une fonction logique donnée. A partir de cette table, il donne aussi la première et la seconde forme canonique de la fonction en question. 
 # Utilisation
 ### les opérateurs utilisés:
